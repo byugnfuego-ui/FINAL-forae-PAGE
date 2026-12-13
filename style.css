@@ -829,3 +829,54 @@ body:has(.lightbox-overlay.active) { touch-action: auto; }
     .lightbox-next-btn { right: 0; }
     .lightbox-close { right: 16px; }
 }
+
+/* Mobile bio: show the complete philosophy content in the page flow,
+   rather than a height-limited popup with its own scrollbar. */
+@media (max-width: 768px) {
+    #bio-content {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: none;
+        max-height: none !important;
+        overflow: visible;
+        box-sizing: border-box;
+        margin: calc(var(--header-h, 80px) + 8px) 0 0;
+        padding: 0 var(--nav-pad-x) 88px !important;
+    }
+
+    #bio-content.active {
+        display: block;
+        animation: none;
+    }
+
+    #bio-content .content-wrapper {
+        width: 100%;
+        padding: 0;
+    }
+
+    #bio-content .content-wrapper > * {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #bio-content .bio-text,
+    #bio-content .bio-handwriting {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #bio-content .bio-text p {
+        text-align: left;
+        word-spacing: normal;
+        overflow-wrap: break-word;
+    }
+
+    #bio-content .bio-handwriting img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
