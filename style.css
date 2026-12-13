@@ -880,3 +880,49 @@ body:has(.lightbox-overlay.active) { touch-action: auto; }
     }
 }
 
+/* Compact desktop / short browser windows:
+   let the philosophy section grow naturally and use the page scrollbar. */
+@media (min-width: 769px) and (max-width: 1100px),
+       (min-width: 769px) and (max-height: 1000px) {
+    #bio-content {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 360px;
+        max-width: calc(100vw - 2 * var(--nav-pad-x));
+        max-height: none !important;
+        height: auto;
+        overflow: visible;
+        box-sizing: border-box;
+        margin: calc(var(--header-h, 80px) + 8px) 0 0 var(--nav-pad-x);
+        padding: 0 0 88px !important;
+    }
+
+    #bio-content.active {
+        display: block;
+        animation: none;
+    }
+
+    #bio-content .content-wrapper {
+        width: 100%;
+        padding: 0;
+    }
+
+    #bio-content .content-wrapper > * {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #bio-content .bio-text,
+    #bio-content .bio-handwriting {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #bio-content .bio-handwriting img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
