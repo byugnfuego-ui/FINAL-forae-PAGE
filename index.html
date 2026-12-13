@@ -504,9 +504,10 @@ body:not(:has(.reference-section.active)) {
 
         function updateGalleryVisibility() {
             const shouldHide = galleryHidingSections.some(s => s.classList.contains('active'));
-            mainGallery.style.display = shouldHide ? 'none' : 'flex';
-            // "forae architects" цонх нээлттэй үед нүүрний жагсаалтыг түр нууна (давхцахгүйн тулд)
-            mainGallery.style.visibility = bioContent.classList.contains('active') ? 'hidden' : 'visible';
+            const bioIsOpen = bioContent.classList.contains('active');
+            // Bio нээгдэхэд нүүрний grid-ийг нууж, жижиг дэлгэц дээр bio-г бүтэн урсгалаар харуулна.
+            mainGallery.style.display = (shouldHide || bioIsOpen) ? 'none' : 'flex';
+            mainGallery.style.visibility = 'visible';
         }
 
         function openSection(section) {
